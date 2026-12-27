@@ -30,14 +30,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        origin.strip()
-        for origin in os.getenv(
-            "TICKETROUTER_CORS_ORIGINS",
-            "http://127.0.0.1:5173,http://localhost:5173"
-        ).split(",")
-        if origin.strip()
-    ],
+   allow_origins=["https://ticketrouter-web-r6tj.onrender.com", "http://127.0.0.1:5173", "http://localhost:5173"],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
